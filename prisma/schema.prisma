@@ -1,0 +1,73 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+    provider = "postgresql"
+    }
+
+model User {
+    id            String    @id @default(cuid())
+    email         String    @unique
+    passwordHash  String
+    createdAt    DateTime  @default(now())
+    case Case[]
+    notes Note[]
+}
+
+
+model Case {
+  id              String  @id @default(cuid())
+  title           String
+  description     String?
+  ownerId         String
+  owner           User    @relation(fields: [ownerId], references:[id])
+  createdAt       DateTime  @default (now())
+  documents Document[]
+  citations Citation[]
+  timelines TimelineEvent[]
+}
+
+model Document {
+  id String @id @default(cuid())
+  caseId String
+  case Case @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  title String
+  filePath String
+  textbody String?
+  createdAt DateTime @default(now())
+  citations Citation[]
+  notes Note[]
+  events TimelineEvent[]
+}
+
+model Citation {
+  id String @id @default(cuid())
+  caseId String
+  case Case @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  documentId String?
+  document Document? @relation(fields: [documentId], references: [id])
+  reference String
+  createdAt DateTime @default(now())
+}
+
+model TimelineEvent {
+  id String @id @default(cuid())
+  caseId String
+  case Case @relation(fields:[caseId], references: [id], onDelete: Cascade)
+  documentId String?
+  document Document? @relation(fields: [documentId], references: [id])
+  eventDate DateTime
+  description String
+}
+
+model Note {
+  id String @id @default(cuid())
+  documentId String
+  document Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  authorId String
+  author User @relation(fields: [authorId], references: [id])
+  body String
+  pageNumber Int?
+  createdAt DateTime @default(now())
+}
