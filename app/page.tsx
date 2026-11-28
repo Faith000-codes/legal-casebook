@@ -1,69 +1,69 @@
-import Image from "next/image";
-
-export default function Home() {
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <main className="flex min-h-screen flex-col bg-[#f7f3ec] text-[#1a2238]">
+      <header className="flex items-center justify-between px-10 py-6">
+        <p className="font-serif text-2xl leading-tight text-[#141c2e]">
+          Legal
+          <br />
+          Casebook
+        </p>
+        <nav className="flex items-center gap-3 text-sm">
+          <a href="/login" className="rounded-xl px-4 py-2 hover:bg-[#f1e9dc]">
+            Log in
+          </a>
+          <a
+            href="/signup"
+            className="rounded-xl bg-[#141c2e] px-5 py-2 font-medium text-white hover:bg-[#1f2a44]"
+          >
+            Sign up
+          </a>
+        </nav>
+      </header>
+
+      <section className="mx-auto flex w-full max-w-4xl flex-1 flex-col justify-center px-10 pb-24">
+        <h1 className="font-serif text-6xl font-semibold leading-tight">
+          Your cases, sources and timelines in one private workspace
+        </h1>
+        <p className="mt-6 max-w-2xl text-lg text-[#4a5063]">
+          Organize case documents, keep your case law, follow events on a timeline,
+          and write notes that trace back to the original file.
+        </p>
+        <div className="mt-10 flex gap-3">
+          <a
+            href="/signup"
+            className="rounded-xl bg-[#141c2e] px-7 py-3.5 text-base font-medium text-white hover:bg-[#1f2a44]"
+          >
+            Create account
+          </a>
+          <a
+            href="/login"
+            className="rounded-xl border border-[#d9cfbd] bg-[#fffdf9] px-7 py-3.5 text-base font-medium hover:bg-[#f1e9dc]"
+          >
+            Log in
+          </a>
+        </div>
+      </section>
+
+      <section className="mx-auto grid w-full max-w-5xl gap-4 px-10 pb-16 sm:grid-cols-3">
+        <div className="rounded-2xl border border-[#e8e0d2] bg-[#fffdf9] p-6 shadow-sm">
+          <h2 className="font-serif text-xl font-semibold">Documents</h2>
+          <p className="mt-2 text-sm text-[#6b7080]">
+            Keep the text of every case document in one place.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <div className="rounded-2xl border border-[#e8e0d2] bg-[#fffdf9] p-6 shadow-sm">
+          <h2 className="font-serif text-xl font-semibold">Source-linked notes</h2>
+          <p className="mt-2 text-sm text-[#6b7080]">
+            Every note shows the document it came from.
+          </p>
         </div>
-      </main>
-    </div>
+        <div className="rounded-2xl border border-[#e8e0d2] bg-[#fffdf9] p-6 shadow-sm">
+          <h2 className="font-serif text-xl font-semibold">Private by design</h2>
+          <p className="mt-2 text-sm text-[#6b7080]">
+            Only you can open your own cases.
+          </p>
+        </div>
+      </section>
+    </main>
   );
 }
