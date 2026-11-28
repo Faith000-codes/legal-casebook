@@ -2,6 +2,11 @@ import { notFound, redirect } from "next/navigation";
 import { getUserId } from "../../../session";
 import { prisma } from "../../../db";
 import { addNote } from "../../actions";
+import Shell from "../../Shell";
+
+const card = "rounded-2xl border border-[#e8e0d2] bg-[#fffdf9] p-6 shadow-sm";
+const field = "rounded-xl border border-[#e0d6c4] bg-white p-2.5 text-sm";
+const heading = "mb-3 font-serif text-xl font-semibold";
 
 export default async function DocumentPage({
   params,
@@ -22,40 +27,53 @@ export default async function DocumentPage({
   if (!doc) notFound();
 
   return (
-    <main className="mx-auto max-w-2xl p-8">
-      <a href={`/cases/${doc.caseId}`} className="text-sm underline">
-        &larr; Back to {doc.case.title}
-      </a>
-      <h1 className="mb-4 mt-2 text-2xl font-bold">{doc.title}</h1>
+    <Shell>
+      <nav className="mb-4 text-sm text-[#6b7080]">
+        <a href="/cases" className="hover:underline">Cases</a>
+        <span className="mx-2">&rsaquo;</span>
+        <a href={`/cases/${doc.caseId}`} className="hover:underline">{doc.case.title}</a>
+        <span className="mx-2">&rsaquo;</span>
+        <span>{doc.title}</span>
+      </nav>
+      <h1 className="mb-8 font-serif text-4xl font-semibold">{doc.title}</h1>
 
-      <section className="mb-8 whitespace-pre-wrap rounded border bg-gray-50 p-4">
-        {doc.textBody || "This document has no text."}
-      </section>
+      <div className="grid gap-6 lg:grid-cols-2">
+        <section className={`${card} whitespace-pre-wrap leading-relaxed`}>
+          <h2 className={heading}>Document text</h2>
+          {doc.textbody || "This document has no text."}
+        </section>
 
-      <form action={addNote} className="mb-6 flex flex-col gap-3 rounded border p-4">
-        <h2 className="font-semibold">Add a note</h2>
-        <input type="hidden" name="documentId" value={doc.id} />
-        <textarea name="body" placeholder="Your note about this document" rows={3} className="rounded border p-2" required />
-        <input name="pageNumber" type="number" min="1" placeholder="Page number (optional)" className="rounded border p-2" />
-        <button className="rounded bg-black p-2 text-white">Save note</button>
-      </form>
+        <div className="flex flex-col gap-6">
+          <form action={addNote} className="flex flex-col gap-3 rounded-2xl bg-[#f1e9dc] p-6">
+            <h2 className="font-serif text-xl font-semibold">Add a note</h2>
+            <input type="hidden" name="documentId" value={doc.id} />
+            <textarea name="body" placeholder="Add a note..." rows={3} className={field} required />
+            <input name="pageNumber" type="number" min="1" placeholder="Page number (optional)" className={field} />
+            <button className="w-fit rounded-xl bg-[#141c2e] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#1f2a44]">
+              Save note
+            </button>
+          </form>
 
-      <h2 className="mb-2 font-semibold">Notes on this document</h2>
-      {doc.notes.length === 0 ? (
-        <p>No notes yet.</p>
-      ) : (
-        <ul className="flex flex-col gap-2">
-          {doc.notes.map((n) => (
-            <li key={n.id} className="rounded border p-3">
-              <p>{n.body}</p>
-              <span className="block text-sm">
-                Source: {doc.title}
-                {n.pageNumber ? `, page ${n.pageNumber}` : ""}
-              </span>
-            </li>
-          ))}
-        </ul>
-      )}
-    </main>
+          <section className={card}>
+            <h2 className={heading}>Notes on this document</h2>
+            {doc.notes.length === 0 ? (
+              <p className="text-[#6b7080]">No notes yet.</p>
+            ) : (
+              <ul className="flex flex-col">
+                {doc.notes.map((n) => (
+                  <li key={n.id} className="border-t border-[#eee6d8] py-3">
+                    <p>{n.body}</p>
+                    <span className="block text-sm text-[#6b7080]">
+                      Source: {doc.title}
+                      {n.pageNumber ? `, page ${n.pageNumber}` : ""}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        </div>
+      </div>
+    </Shell>
   );
 }

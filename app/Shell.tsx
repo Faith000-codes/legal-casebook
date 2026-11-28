@@ -2,36 +2,43 @@ import { logout } from "./actions";
 
 export default function Shell({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex min-h-screen bg-gray-50 text-gray-900">
-      <aside className="sticky top-0 flex h-screen w-60 shrink-0 flex-col border-r bg-white p-5">
-        <a href="/cases" className="mb-6 text-lg font-bold">
-          Legal Casebook
+    <div className="flex min-h-screen bg-[#f7f3ec] text-[#1a2238]">
+      <aside className="sticky top-0 flex h-screen w-60 shrink-0 flex-col bg-[#141c2e] px-5 py-7 text-[#e9e4d8]">
+        <a href="/cases" className="mb-10 block font-serif text-2xl leading-tight">
+          Legal
+          <br />
+          Casebook
         </a>
-        <form action="/search" className="mb-6">
-          <input
-            name="q"
-            placeholder="Search..."
-            className="w-full rounded-lg border bg-gray-50 px-3 py-2 text-sm"
-            required
-          />
-        </form>
         <nav className="flex flex-col gap-1 text-sm">
-          <a href="/cases" className="rounded-lg px-3 py-2 hover:bg-gray-100">
+          <a href="/cases" className="rounded-lg px-3 py-2.5 hover:bg-white/10">
             All cases
           </a>
-          <a href="/search" className="rounded-lg px-3 py-2 hover:bg-gray-100">
+          <a href="/search" className="rounded-lg px-3 py-2.5 hover:bg-white/10">
             Search
           </a>
         </nav>
         <form action={logout} className="mt-auto">
-          <button className="w-full rounded-lg border px-3 py-2 text-sm hover:bg-gray-100">
+          <button className="w-full rounded-lg px-3 py-2.5 text-left text-sm text-[#cfc8b8] hover:bg-white/10">
             Log out
           </button>
         </form>
       </aside>
-      <main className="min-w-0 flex-1 p-8">
-        <div className="mx-auto max-w-6xl">{children}</div>
-      </main>
+
+      <div className="flex min-w-0 flex-1 flex-col">
+        <header className="px-8 py-5">
+          <form action="/search" className="max-w-xl">
+            <input
+              name="q"
+              placeholder="Search cases, documents, case law, events..."
+              className="w-full rounded-xl border border-[#e8e0d2] bg-[#fffdf9] px-4 py-2.5 text-sm shadow-sm placeholder:text-[#9a9486]"
+              required
+            />
+          </form>
+        </header>
+        <main className="flex-1 px-8 pb-10">
+          <div className="mx-auto max-w-5xl">{children}</div>
+        </main>
+      </div>
     </div>
   );
 }
