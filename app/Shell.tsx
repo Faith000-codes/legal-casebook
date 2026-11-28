@@ -3,7 +3,7 @@ import { logout } from "./actions";
 export default function Shell({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex min-h-screen bg-[#f7f3ec] text-[#1a2238]">
-      <aside className="sticky top-0 flex h-screen w-60 shrink-0 flex-col bg-[#141c2e] px-5 py-7 text-[#e9e4d8]">
+      <aside className="sticky top-0 flex h-screen w-60 shrink-0 flex-col overflow-y-auto bg-[#141c2e] px-5 py-7 text-[#e9e4d8]">
         <a href="/cases" className="mb-10 block font-serif text-2xl leading-tight">
           Legal
           <br />
@@ -17,8 +17,8 @@ export default function Shell({ children }: { children: React.ReactNode }) {
             Search
           </a>
         </nav>
-        <form action={logout} className="mt-auto">
-          <button className="w-full rounded-lg px-3 py-2.5 text-left text-sm text-[#cfc8b8] hover:bg-white/10">
+        <form action={logout} className="mt-auto pt-6">
+          <button className="w-full rounded-lg border border-white/30 px-3 py-2.5 text-center text-sm text-[#e9e4d8] hover:bg-white/10">
             Log out
           </button>
         </form>
